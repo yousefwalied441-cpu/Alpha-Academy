@@ -1568,6 +1568,190 @@
     .track-progress-node { background: #dcfce7; color: #166534; }
     body.dark .track-progress-node { background: #14532d; color: #86efac; }
 
+
+    /* ==================== FULL MOBILE RESPONSIVE UPGRADE ==================== */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .main-tracks-grid,
+      .pg-grid,
+      .lang-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .backend-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 12px 12px 36px !important;
+      }
+
+      /* Sleek scrollable mobile navbar */
+      .navbar {
+        padding: 10px 12px !important;
+        gap: 8px !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+      }
+      .brand {
+        text-align: center;
+        font-size: 20px !important;
+      }
+      .nav-links {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px !important;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        justify-content: flex-start !important;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-btn, .theme-btn {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+      }
+
+      /* Hero mobile scaling */
+      .hero {
+        padding: 22px 16px !important;
+        border-radius: 16px !important;
+      }
+      .hero h1 {
+        font-size: 22px !important;
+        line-height: 1.45 !important;
+      }
+      .hero p {
+        font-size: 13.5px !important;
+      }
+      .hero-actions {
+        flex-direction: column !important;
+        width: 100%;
+      }
+      .hero-actions .btn {
+        width: 100% !important;
+        justify-content: center;
+      }
+
+      /* Section headers stack cleanly */
+      .section-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+        padding: 16px !important;
+      }
+      .section-header h2 {
+        font-size: 18px !important;
+      }
+
+      /* Sub-tabs & Lesson tabs: smooth horizontal swipe */
+      .sub-tabs,
+      .lesson-tabs,
+      .web-role-tabs,
+      .pg-lang-bar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .sub-tabs::-webkit-scrollbar,
+      .lesson-tabs::-webkit-scrollbar,
+      .web-role-tabs::-webkit-scrollbar,
+      .pg-lang-bar::-webkit-scrollbar { display: none; }
+      .sub-tab, .lesson-tab, .web-role-btn, .pg-lang-select {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+        font-size: 13px !important;
+        padding: 8px 12px !important;
+      }
+
+      /* Code tables scroll cleanly inside their own card */
+      .code-table {
+        display: block !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        font-size: 12.5px !important;
+      }
+      .code-table thead th,
+      .code-table tbody td {
+        padding: 8px 10px !important;
+        min-width: 140px;
+      }
+      .code-table tbody td:last-child {
+        min-width: 68px;
+      }
+
+      /* Example box & Playground */
+      .example-box pre,
+      .pg-editor,
+      .pg-console {
+        font-size: 13px !important;
+        overflow-x: auto !important;
+      }
+      .pg-editor,
+      .pg-frame,
+      .pg-console {
+        min-height: 250px !important;
+      }
+      .pg-toolbar {
+        flex-wrap: wrap !important;
+        width: 100%;
+      }
+      .pg-toolbar .btn {
+        flex: 1 1 auto;
+        font-size: 12.5px !important;
+        padding: 8px 10px !important;
+      }
+
+      /* Prevent iOS Safari zoom on inputs */
+      input[type="text"],
+      textarea,
+      select {
+        font-size: 16px !important;
+      }
+
+      /* Cards & features */
+      .main-track-panel,
+      .lesson-card,
+      .quiz-box,
+      .final-lock-card,
+      .cert-box {
+        padding: 14px !important;
+      }
+      .features {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+      }
+      .feat {
+        font-size: 12.5px !important;
+        padding: 10px !important;
+      }
+      .lang-meta-row,
+      .progress-head {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+      }
+    }
+
   </style>
 </head>
 <body><!-- Top Navbar --><nav class="navbar"><div class="brand" onclick="switchTab('home')">Youssef <span>Alpha</span></div><div class="nav-links"><button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Home</button><button class="nav-btn" data-tab="web" onclick="switchTab('web')">Web</button><button class="nav-btn" data-tab="python" onclick="switchTab('python')">App</button><button class="nav-btn" data-tab="playground" onclick="switchTab('playground')">Playground</button><button class="nav-btn" data-tab="final" onclick="switchTab('final')">Final Exams</button><button class="theme-btn" id="themeBtn" onclick="toggleTheme()">Dark Mode</button></div></nav><main class="container"><!-- ==================== HOME VIEW ==================== --><section id="view-home" class="view active"><div class="hero"><h1>أهلاً بك في <span dir="ltr" style="color:#fbbf24;">Youssef Alpha</span></h1><p>مرجع تفاعلي كامل لـ Python و HTML و CSS — كل سطر كود قصاده شرحه بالعربي، وتحت كل درس اختبار لازم تعدّيه عشان تفتح الدرس اللي بعده.</p><div class="hero-actions"><button class="btn btn-green" onclick="switchTab('web')"> Web</button><button class="btn btn-primary" onclick="switchTab('python')"> App</button><button class="btn btn-outline" onclick="switchTab('playground')">افتح المحرر المباشر</button></div><div class="search-box"><input type="text" id="searchInput" class="search-input" placeholder="ابحث عن أي كود أو دالة... (مثال: print , flex , form)" oninput="handleSearch(this.value)"><div id="searchResults" class="search-results"></div></div></div><div class="progress-card"><div class="progress-head"><span>تقدّمك الكلي في Youssef Alpha</span><div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;"><span id="overallText">0 / 47 درس مكتمل (0%)</span><button class="final-inline-btn" onclick="openFinalExam('web')"> الاختبار النهائي</button></div></div><div class="progress-track"><div id="overallFill" class="progress-fill"></div></div></div><div class="main-tracks-grid"><!-- Web --><div class="main-track-panel web-panel"><div class="main-track-head"><div><h2> Web</h2><div class="lang-meta" style="margin-top:4px;">3 لغات Front-End (15 درس) + Back-End</div></div><button class="final-inline-btn" onclick="openFinalExam('web')"> الاختبار النهائي</button></div><div class="main-track-subcards"><div class="lang-card ht"><div><span class="badge" dir="ltr">Front-End</span><h2 dir="ltr" style="text-align:right;">Front-End (HTML, CSS &amp; JS)</h2><p>بناء وتفاعل واجهة الموقع: HTML5 (5 دروس) + CSS3 (5 دروس) + JavaScript (5 دروس) مع اختبارات وتحديات عملية.</p><div class="lang-meta">15 درس • HTML5 + CSS3 + JavaScript</div></div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><button class="lang-cta" style="margin-top:0; flex:1;" onclick="openWebRole('frontend', 'html')">HTML5 ←</button><button class="lang-cta" style="margin-top:0; flex:1;" onclick="openWebRole('frontend', 'css')">CSS3 ←</button><button class="lang-cta" style="margin-top:0; flex:1;" onclick="openWebRole('frontend', 'js')">JS ←</button></div></div><div class="lang-card cs"><div><span class="badge" dir="ltr" style="background:#ede9fe; color:#6d28d9;">Back-End</span><h2 dir="ltr" style="text-align:right;">Back-End (APIs &amp; Data)</h2><p>منطق السيرفر وربط البيانات: Node.js (JavaScript)، PHP، قواعد البيانات SQL، و REST APIs.</p><div class="lang-meta">5 PHP + 5 Web SQL + 5 Node.js / Express</div></div><button class="lang-cta" onclick="openWebRole('backend')">افتح Back-End ←</button></div></div></div><!-- App --><div class="main-track-panel app-panel"><div class="main-track-head"><div><h2> App</h2><div class="lang-meta" style="margin-top:4px;">3 أقسام • 17 درس كاملة</div></div><button class="final-inline-btn" onclick="openFinalExam('py')"> الاختبار النهائي</button></div><div class="main-track-subcards"><div class="lang-card py"><div><span class="badge">Python Core</span><h2>1. الأكواد العامة</h2><p>الأساسيات، المتغيرات، الشروط والحلقات، الدوال، الملفات والبرمجة الكائنية.</p><div class="lang-meta">6 دروس • اختبار تحت كل درس</div></div><button class="lang-cta" onclick="switchTab('python'); switchPySub('python');">افتح الأكواد العامة ←</button></div><div class="lang-card py"><div><span class="badge">Libraries &amp; SQL</span><h2>2. المكتبات + 3. قواعد البيانات</h2><p>أهم مكتبات بايثون ودوالها (6 دروس) + SQL و sqlite3 وتدريبات عملية (5 دروس).</p><div class="lang-meta">11 درس • اختبار تحت كل درس</div></div><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><button class="lang-cta" style="margin-top:0; flex:1;" onclick="switchTab('python'); switchPySub('pylibs');">المكتبات ←</button><button class="lang-cta" style="margin-top:0; flex:1;" onclick="switchTab('python'); switchPySub('pysql');">SQL ←</button></div></div></div></div></div><div class="features"><div class="feat">كل سطر كود قصاده شرحه</div><div class="feat">اختبار يفتح الدرس التالي</div><div class="feat">زرار نسخ سريع لكل كود</div><div class="feat">محرر تجريبي مباشر</div></div></section><!-- ==================== PLACEHOLDER VIEWS (STEPS 3-5) ==================== --><section id="view-python" class="view"><div class="section-header"><div><h2> App — Python (3 أقسام)</h2><p>اختر القسم: الأكواد العامة، أو أهم المكتبات ودوالها، أو قواعد البيانات و SQL — وكل درس فيه اختبار وتحدي عملي.</p></div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress" id="pyTrackProgress">0 / 17 مكتمل</span><button class="final-inline-btn" onclick="openFinalExam('py')"> الاختبار النهائي</button><button class="btn btn-reset" onclick="resetCurrentPySection()">إعادة تعيين القسم</button></div></div><div class="sub-tabs" id="pySubTabs"><button class="sub-tab active" data-sub="python" onclick="switchPySub('python')">1. الأكواد العامة (6 دروس)</button><button class="sub-tab" data-sub="pylibs" onclick="switchPySub('pylibs')">2. المكتبات ودوالها (6 دروس)</button><button class="sub-tab" data-sub="pysql" onclick="switchPySub('pysql')">3. SQL وقواعد البيانات (5 دروس)</button><button class="sub-tab final-sub-tab" onclick="openFinalExam('py')"> الاختبار النهائي (Python + SQL)</button></div><div id="pyLessonTabs" class="lesson-tabs"></div><div id="pyLessonContent"></div></section><section id="view-web" class="view"><div class="section-header track-header-html"><div><h2> Web — Front-End &amp; Back-End</h2><p>اختر لغة بناء المواقع: HTML لهيكل الصفحة أو CSS للتصميم والألوان — وكل درس فيه 4 أسئلة اختيار + تحدي عملي.</p></div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress track-progress-html" id="webTrackProgress">0 / 15 مكتمل</span><button class="final-inline-btn" onclick="openFinalExam('web')"> الاختبار النهائي</button><button class="btn btn-reset" onclick="resetCurrentWebSection()">إعادة تعيين اللغة</button></div></div><div class="web-role-tabs" id="webRoleTabs"><button class="web-role-btn active" data-role="frontend" onclick="switchWebRole('frontend')"> Front-End</button><button class="web-role-btn be" data-role="backend" onclick="switchWebRole('backend')"> Back-End</button></div><div id="webFrontEndWrap"><div class="sub-tabs" id="webSubTabs"><button class="sub-tab active" data-wsub="html" onclick="switchWebSub('html')">1. لغة HTML5 (5 دروس)</button><button class="sub-tab" data-wsub="css" onclick="switchWebSub('css')">2. لغة CSS3 (5 دروس)</button><button class="sub-tab" data-wsub="js" onclick="switchWebSub('js')">3. لغة JavaScript (5 دروس)</button><button class="sub-tab final-sub-tab" id="webFinalSubTab" onclick="openFinalExam('web')"> الاختبار النهائي (HTML &amp; CSS)</button></div><div id="webHtmlWrap"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;"><strong style="font-size:15px;">دروس HTML5</strong><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress track-progress-html" id="htmlTrackProgress">0 / 5 مكتمل</span><button class="final-inline-btn" data-exam-btn="html" onclick="openFinalExam('html')"> اختبار HTML</button></div></div><div id="htmlLessonTabs" class="lesson-tabs"></div><div id="htmlLessonContent"></div></div><div id="webCssWrap" style="display:none;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;"><strong style="font-size:15px;">دروس CSS3</strong><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress track-progress-css" id="cssTrackProgress">0 / 5 مكتمل</span><button class="final-inline-btn" data-exam-btn="css" onclick="openFinalExam('css')"> اختبار CSS</button></div></div><div id="cssLessonTabs" class="lesson-tabs"></div><div id="cssLessonContent"></div></div><div id="webJsWrap" style="display:none;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;"><strong style="font-size:15px;">دروس JavaScript (ES6 &amp; DOM)</strong><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress track-progress-js" id="jsTrackProgress">0 / 5 مكتمل</span><button class="final-inline-btn" data-exam-btn="js" onclick="openFinalExam('js')"> اختبار JS</button></div></div><div id="jsLessonTabs" class="lesson-tabs"></div><div id="jsLessonContent"></div></div></div><div id="webBackEndWrap" style="display:none;"><div class="backend-grid"><div class="backend-card"><div><span class="badge" dir="ltr" style="background:#fef3c7; color:#b45309; display:inline-block; margin-bottom:8px;">Node.js / Express</span><h3 dir="ltr">Server Logic &amp; APIs</h3><p>تعلّم كتابة منطق السيرفر والتعامل مع الطلبات والردود (JSON / HTTP) باستخدام JavaScript. تقدر تجرّب أكوادك فوراً في المحرر المباشر.</p></div><button class="btn btn-primary" onclick="switchBeSub('node'); document.getElementById('nodeTrackSection').scrollIntoView({behavior:'smooth'});">ابدأ دروس Node.js (5 دروس) ←</button></div><div class="backend-card"><div><span class="badge" dir="ltr" style="background:#ede9fe; color:#6d28d9; display:inline-block; margin-bottom:8px;">PHP</span><h3 dir="ltr">PHP Web Back-End</h3><p>من أشهر لغات برمجة السيرفر للمواقع الديناميكية والنماذج وقواعد البيانات. اكتب كودك وافتحه مباشرة في المترجم الأونلاين.</p></div><button class="btn btn-primary" onclick="switchBeSub('php'); document.getElementById('phpTrackSection').scrollIntoView({behavior:'smooth'});">ابدأ دروس PHP (5 دروس) ←</button></div><div class="backend-card"><div><span class="badge" dir="ltr" style="background:#ccfbf1; color:#0f766e; display:inline-block; margin-bottom:8px;">SQL &amp; Databases</span><h3 dir="ltr">Databases (SQL / SQLite)</h3><p>إدارة بيانات الموقع وتخزين المستخدمين والمنتجات والاستعلامات. متاح لك 5 دروس كاملة وتدريبات عملية جاهزة داخل App.</p></div><button class="btn btn-green" onclick="switchBeSub('websql'); document.getElementById('webSqlTrackSection').scrollIntoView({behavior:'smooth'});">افتح دروس SQL للمواقع (5 دروس) ←</button></div></div><div class="sub-tabs" id="beSubTabs" style="margin-top:22px;"><button class="sub-tab active" data-bsub="php" onclick="switchBeSub('php')"> 1. لغة PHP (5 دروس)</button><button class="sub-tab" data-bsub="websql" onclick="switchBeSub('websql')"> 2. SQL للمواقع (5 دروس)</button><button class="sub-tab final-sub-tab" id="beFinalSubTab" onclick="openFinalExam('be')"> الاختبار النهائي (Back-End)</button></div><div id="phpTrackSection" style="margin-top:12px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;"><div><h3 style="margin:0; font-size:19px;"> مسار PHP الكامل (Back-End)</h3><p style="margin:4px 0 0; font-size:13.5px; color:var(--muted);">كل سطر كود قصاده شرحه بالعربي، وتحت كل درس 4 أسئلة اختيار + تحدي عملي بدون تلميحات.</p></div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress track-progress-php" id="phpTrackProgress">0 / 5 مكتمل</span><button class="final-inline-btn" data-exam-btn="php" onclick="openFinalExam('php')"> اختبار PHP</button><button class="btn btn-reset" onclick="resetProgress('php')">إعادة تعيين PHP</button></div></div><div id="phpLessonTabs" class="lesson-tabs"></div><div id="phpLessonContent"></div></div><div id="webSqlTrackSection" style="display:none; margin-top:12px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;"><div><h3 style="margin:0; font-size:19px;"> مسار SQL الخاص بالمواقع (Back-End)</h3><p style="margin:4px 0 0; font-size:13.5px; color:var(--muted);">جداول المستخدمين والمنتجات والطلبات والبحث والـ Pagination — مع 4 أسئلة اختيار + تحدي عملي بدون تلميحات.</p></div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress track-progress-websql" id="websqlTrackProgress">0 / 5 مكتمل</span><button class="final-inline-btn" data-exam-btn="websql" onclick="openFinalExam('sql')"> اختبار SQL</button><button class="btn btn-reset" onclick="resetProgress('websql')">إعادة تعيين SQL</button></div></div><div id="websqlLessonTabs" class="lesson-tabs"></div><div id="websqlLessonContent"></div></div><div id="nodeTrackSection" style="display:none; margin-top:12px;"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;"><div><h3 style="margin:0; font-size:19px;">مسار Node.js / Express (Back-End)</h3><p style="margin:4px 0 0; font-size:13.5px; color:var(--muted);">بناء السيرفرات و REST APIs و Middleware والمصادقة — مع 4 أسئلة اختيار + تحدي عملي بدون تلميحات.</p></div><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><span class="track-progress track-progress-node" id="nodeTrackProgress">0 / 5 مكتمل</span><button class="final-inline-btn" data-exam-btn="node" onclick="openFinalExam('node')">اختبار Node.js</button><button class="btn btn-reset" onclick="resetProgress('node')">إعادة تعيين Node.js</button></div></div><div id="nodeLessonTabs" class="lesson-tabs"></div><div id="nodeLessonContent"></div></div></div></section><section id="view-playground" class="view"><div class="section-header" style="border-right-color: var(--purple);"><div><h2>المحرر المباشر متعدد اللغات (Live Code Playground)</h2><p>اكتب كودك بنفسك وشغّله فوراً بـ HTML/CSS أو JavaScript أو Python أو SQL — وكمان محرر جاهز لأي لغة برمجة تانية.</p></div><div class="pg-toolbar" style="margin:0;"><button class="btn btn-green" id="pgRunBtn" onclick="runPlayground()"> تشغيل الكود</button><button class="btn btn-reset" onclick="copyPlaygroundCode()"> نسخ الكود</button><button class="btn btn-reset" onclick="clearPlayground()"> مسح</button></div></div><div class="pg-lang-bar" id="pgLangTabs"><button class="sub-tab active" data-pglang="html" onclick="switchPgLang('html')"> HTML + CSS</button><button class="sub-tab" data-pglang="js" onclick="switchPgLang('js')"> JavaScript</button><button class="sub-tab" data-pglang="python" onclick="switchPgLang('python')"> Python</button><button class="sub-tab" data-pglang="sql" onclick="switchPgLang('sql')"> SQL (SQLite)</button><select id="pgOtherLang" class="pg-lang-select" onchange="if(this.value) switchPgLang(this.value)" title="لغات أخرى"><option value=""> لغات أخرى (C / Java / PHP / ...)</option><option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="csharp">C#</option><option value="php">PHP</option><option value="go">Go</option><option value="rust">Rust</option><option value="ruby">Ruby</option><option value="typescript">TypeScript</option></select></div><div id="pgHtmlTemplates" class="pg-toolbar" style="margin-bottom:12px;"><button class="btn btn-reset" onclick="loadTemplate('card')">قالب بطاقة</button><button class="btn btn-reset" onclick="loadTemplate('nav')">قالب Navbar</button><button class="btn btn-reset" onclick="loadTemplate('form')">قالب نموذج</button></div><div class="pg-grid"><div class="pg-pane"><div class="pg-head"><span dir="ltr" id="pgEditorLabel">HTML + CSS Editor</span><span style="font-size:12px; color:#94a3b8;">اكتب كودك بحرية هنا</span></div><textarea id="pgEditor" class="pg-editor" spellcheck="false" placeholder="اكتب كودك هنا..."></textarea></div><div class="pg-pane"><div class="pg-head" style="background: var(--teal);"><span id="pgOutLabel">النتيجة المباشرة (Live Preview)</span><span id="pgOutBadge" style="font-size:12px; opacity:0.9;">تشغيل فوري</span></div><iframe id="pgFrame" class="pg-frame" title="Live Preview"></iframe><div id="pgConsoleWrap" style="display:none; height:100%;"><div class="pg-console-meta"><span id="pgStatusText">جاهز للتشغيل</span><span dir="ltr" id="pgLangTag">JS Console</span></div><pre id="pgConsoleOut" class="pg-console">اضغط " تشغيل الكود" لعرض النتيجة هنا...</pre></div><div id="pgExternalWrap" class="pg-external-box" style="display:none;"><div style="font-size:38px;"></div><h3 id="pgExtTitle">محرر جاهز</h3><p id="pgExtDesc">اللغات المجمّعة زي C و C++ و Java بتحتاج مترجم (Compiler) خارج المتصفح. تقدر تكتب كودك هنا وتعدّله براحتك، وبعدين تضغط الزر اللي تحت عشان ينسخ كودك ويفتحه فوراً في مترجم أونلاين مجاني.</p><button class="btn btn-primary" onclick="openExternalCompiler()">نسخ الكود وفتحه في مترجم أونلاين ↗</button></div></div></div></section><!-- ==================== FINAL EXAM: HTML & CSS ==================== --><section id="view-final" class="view"><div id="finalSubTabs"><div class="final-group-box"><div class="final-group-label"> 1. اختبارات اللغات الفردية (10 اختيار + 2 تصحيح خطأ + 1 تحدي عملي لكل لغة)</div><div class="sub-tabs"><button class="sub-tab" data-fsub="html" onclick="switchFinalSub('html')"> HTML5</button><button class="sub-tab" data-fsub="css" onclick="switchFinalSub('css')"> CSS3</button><button class="sub-tab" data-fsub="js" onclick="switchFinalSub('js')"> JavaScript</button><button class="sub-tab" data-fsub="php" onclick="switchFinalSub('php')"> PHP</button><button class="sub-tab" data-fsub="pycore" onclick="switchFinalSub('pycore')"> Python &amp; Libs</button><button class="sub-tab" data-fsub="sql" onclick="switchFinalSub('sql')"> SQL</button></div></div><div class="final-group-box"><div class="final-group-label"> 2. الاختبارات الشاملة للأقسام (20 اختيار + 4 تصحيح أخطاء + مشروع كامل + شهادة)</div><div class="sub-tabs"><button class="sub-tab active" data-fsub="web" onclick="switchFinalSub('web')"> Front-End الشامل (HTML+CSS+JS)</button><button class="sub-tab" data-fsub="be" onclick="switchFinalSub('be')"> Back-End الشامل (PHP+SQL)</button><button class="sub-tab" data-fsub="py" onclick="switchFinalSub('py')"> التطبيقات الشامل (Python+Libs+SQL)</button></div></div></div><!-- Generic Single-Language Final Exam Lock & Container --><div id="finalSingleLock" class="final-lock-card" style="display:none;"><div class="lock-icon"></div><h3 id="finalSingleLockTitle">الاختبار مقفول حالياً</h3><p id="finalSingleLockText">لازم تخلّص كل دروس اللغة الأول عشان يتفتحلك الاختبار النهائي.</p><div class="final-lock-bar"><div id="finalSingleLockFill" class="final-lock-bar-fill" style="width:0%"></div></div><div id="finalSingleLockMeta" style="font-size:13px; font-weight:700; color:var(--text);">0 / 5 مكتمل</div><div class="final-lock-actions"><button class="btn btn-primary" id="finalSingleLockGoBtn" onclick="switchTab('web')">اذهب لدروس اللغة</button></div></div><div id="finalSingleWrap" style="display:none;"><div class="section-header" style="border-right-color:#2563eb;"><div><h2 id="finalSingleTitle">اختبار اللغة النهائي</h2><p>10 أسئلة اختيار + 2 كود فيه خطأ (اكتشف الخطأ وصحّحه بنفسك بدون تلميحات) + 1 تحدي كود عملي.</p></div><span class="track-progress">شرط النجاح: 7/10 + 1/2 خطأ + التحدي</span></div><div id="finalSingleMcqBox"></div><div id="finalSingleBugBox" style="margin-top:16px;"></div><div id="finalSingleChalBox" style="margin-top:16px;"></div><div style="text-align:center; margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;"><button class="btn btn-green" onclick="gradeSingleLangExam()">تصحيح اختبار اللغة</button><button class="btn btn-reset" onclick="renderSingleLangExam(currentFinalSub)">إعادة المحاولة</button></div><div id="finalSingleResult" class="quiz-result" style="display:none; margin-top:14px;"></div><div id="finalSingleCert" class="cert-box"><h3> شهادة اجتياز لغة</h3><p id="finalSingleCertText">مبروك! اجتزت الاختبار النهائي للغة بنجاح في منصة</p><div style="font-size:18px; font-weight:800;" dir="ltr">Youssef Alpha — By Eng. Youssef Walid Shaaban</div></div></div><!-- Back-End Comprehensive Section Exam Lock & Container --><div id="finalBeLock" class="final-lock-card" style="display:none;"><div class="lock-icon"></div><h3>الاختبار النهائي الشامل لـ Back-End مقفول حالياً</h3><p id="finalBeLockText">لازم تخلّص كل دروس PHP (5) و SQL (5) الأول عشان يتفتحلك اختبار قسم Back-End الشامل.</p><div class="final-lock-bar"><div id="finalBeLockFill" class="final-lock-bar-fill" style="width:0%"></div></div><div id="finalBeLockMeta" style="font-size:13px; font-weight:700; color:var(--text);">0 / 10 مكتمل</div><div class="final-lock-actions"><button class="btn btn-primary" onclick="openWebRole('backend')">اذهب لدروس PHP</button><button class="btn btn-outline" style="color:var(--text); border-color:var(--border);" onclick="openWebRole('backend'); switchBeSub('websql');">اذهب لدروس SQL للمواقع</button></div></div><div id="finalBeWrap" style="display:none;"><div class="section-header" style="border-right-color:#7c3aed;"><div><h2> الاختبار النهائي الشامل — Back-End (PHP + SQL + APIs)</h2><p>20 سؤال اختيار + 4 أكواد فيها أخطاء (بدون تلميحات) + مشروع PHP و PDO متكامل.</p></div><span class="track-progress">شرط النجاح: 15/20 + 3/4 أخطاء + المشروع</span></div><div id="finalBeMcqBox"></div><div id="finalBeBugBox" style="margin-top:16px;"></div><div class="quiz-box" style="margin-top:16px;"><h4>المشروع النهائي: نظام مستخدمين آمن بـ PHP + PDO</h4><p style="font-size:13.5px; color:var(--muted); margin-bottom:8px;">اكتب سكريبت PHP يفتح اتصال PDO، يجهّز استعلام SQL آمن بـ prepare وينفّذه بـ execute، وتشفير كلمة مرور بـ password_hash.</p><textarea id="finalBeProjInput" class="code-input" style="min-height:150px;" spellcheck="false" placeholder="اكتب الكود هنا..."></textarea></div><div style="text-align:center; margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;"><button class="btn btn-green" onclick="gradeBeFinalExam()">تصحيح الاختبار النهائي بالكامل</button><button class="btn btn-reset" onclick="renderBeFinalExam()">إعادة الاختبار من البداية</button></div><div id="finalBeResult" class="quiz-result" style="display:none; margin-top:14px;"></div><div id="finalBeCert" class="cert-box"><h3> شهادة اجتياز Back-End الشاملة</h3><p>مبروك! تم اجتياز الاختبار النهائي لقسم Back-End بنجاح في منصة</p><div style="font-size:18px; font-weight:800;" dir="ltr">Youssef Alpha — By Eng. Youssef Walid Shaaban</div></div></div><div id="finalWebLock" class="final-lock-card" style="display:none;"><div class="lock-icon"></div><h3>الاختبار النهائي لـ HTML &amp; CSS مقفول حالياً</h3><p id="finalWebLockText">لازم تخلّص كل دروس HTML (5 دروس) و CSS (5 دروس) الأول عشان يتفتحلك الاختبار النهائي.</p><div class="final-lock-bar"><div id="finalWebLockFill" class="final-lock-bar-fill" style="width:0%"></div></div><div id="finalWebLockMeta" style="font-size:13px; font-weight:700; color:var(--text);">0 / 10 مكتمل</div><div class="final-lock-actions"><button class="btn btn-primary" onclick="switchTab('html')">اذهب لدروس HTML</button><button class="btn btn-outline" style="color:var(--text); border-color:var(--border);" onclick="switchTab('css')">اذهب لدروس CSS</button></div></div><div id="finalPyLock" class="final-lock-card" style="display:none;"><div class="lock-icon"></div><h3>الاختبار النهائي لـ Python + المكتبات + SQL مقفول حالياً</h3><p id="finalPyLockText">لازم تخلّص كل دروس مسار Python الثلاثة (17 درس) الأول عشان يتفتحلك الاختبار النهائي.</p><div class="final-lock-bar"><div id="finalPyLockFill" class="final-lock-bar-fill" style="width:0%"></div></div><div id="finalPyLockMeta" style="font-size:13px; font-weight:700; color:var(--text);">0 / 17 مكتمل</div><div class="final-lock-actions"><button class="btn btn-primary" onclick="switchTab('python')">اذهب لدروس Python</button></div></div><div id="finalWebWrap"><div class="section-header" style="border-right-color: #16a34a;"><div><h2> الاختبار النهائي الشامل — HTML &amp; CSS</h2><p>يتكوّن من: 20 سؤال اختيار + 4 أكواد فيها أخطاء (اكتشف الخطأ وصحّحه بنفسك) + سؤال بناء مثال كامل.</p></div><span class="track-progress" style="background:#dcfce7; color:#166534;">شرط النجاح: 15/20 + 3/4 أخطاء + المشروع</span></div><div class="lesson-card"><h3>أولاً: أسئلة الاختيار من متعدد (20 سؤال)</h3><div id="finalMcqContainer"></div></div><div class="lesson-card"><h3>ثانياً: اكتشف الخطأ وصحّح الكود (4 أمثلة)</h3><p class="lesson-intro">كل كود تحت مكتوب فيه خطأ — اكتب النسخة الصحيحة كاملة في المحرر اللي تحتيه (بدون تلميحات).</p><div id="finalBugsContainer"></div></div><div class="lesson-card"><h3>ثالثاً: السؤال الأخير — ابنِ مثال كامل لـ HTML و CSS</h3><p class="lesson-intro">اكتب صفحة/بطاقة كاملة تحتوي على: عنوان <code>&lt;h1&gt;</code>، فقرة <code>&lt;p&gt;</code>، رابط <code>&lt;a href="..."&gt;</code>، زر <code>&lt;button&gt;</code>، وتنسيق <code>&lt;style&gt;</code> فيه <code>color</code> و <code>background</code> و <code>padding</code>.</p><div class="pg-grid"><div class="pg-pane"><div class="pg-head"><span dir="ltr">Final Project Editor</span><button class="btn btn-green" style="padding:3px 10px; font-size:12px;" onclick="previewFinalProject()"> معاينة النتيجة</button></div><textarea id="finalProjectCode" class="pg-editor" style="min-height:240px;" placeholder="اكتب الكود الكامل هنا..."></textarea></div><div class="pg-pane"><div class="pg-head" style="background:var(--teal);"><span>معاينة المشروع النهائي</span></div><iframe id="finalProjectFrame" class="pg-frame" style="min-height:240px;" title="Final Project Preview"></iframe></div></div><div id="finalProjectStatus" class="challenge-status"></div></div><div class="lesson-card" style="text-align:center;"><div class="quiz-actions" style="justify-content:center;"><button class="btn btn-green" style="font-size:16px; padding:12px 28px;" onclick="gradeFinalExam()">تصحيح الاختبار النهائي بالكامل</button><button class="btn btn-reset" onclick="renderFinalExam()">إعادة الاختبار من البداية</button></div><div id="finalExamSummary" class="quiz-result" style="text-align:right;"></div><div id="finalCertBox" class="cert-box"><h3> شهادة إتمام مسار HTML &amp; CSS</h3><p style="font-size:15px; margin-bottom:8px;">مبروك! تم اجتياز الاختبار النهائي الشامل بنجاح في منصة</p><div style="font-size:20px; font-weight:800; color:#fbbf24; direction:ltr;">Youssef Alpha</div><div style="font-size:13px; color:#cbd5e1; margin-top:6px; direction:ltr;">By Eng. Youssef Walid Shaaban</div></div></div></div><!-- end finalWebWrap --><div id="finalPyWrap" style="display:none;"><div class="section-header" style="border-right-color: var(--blue);"><div><h2> الاختبار النهائي الشامل — Python + المكتبات + SQL</h2><p>يتكوّن من: 20 سؤال اختيار + 4 أكواد فيها أخطاء (اكتشف الخطأ وصحّحه بنفسك) + سؤال كتابة سكريبت كامل.</p></div><span class="track-progress">شرط النجاح: 15/20 + 3/4 أخطاء + المشروع</span></div><div class="lesson-card"><h3>أولاً: أسئلة الاختيار من متعدد (20 سؤال)</h3><div id="pyFinalMcqContainer"></div></div><div class="lesson-card"><h3>ثانياً: اكتشف الخطأ وصحّح الكود (4 أمثلة)</h3><p class="lesson-intro">كل كود تحت مكتوب فيه خطأ — اكتب النسخة الصحيحة كاملة في المحرر (بدون تلميحات).</p><div id="pyFinalBugsContainer"></div></div><div class="lesson-card"><h3>ثالثاً: السؤال الأخير — اكتب سكريبت Python + SQLite كامل</h3><p class="lesson-intro">اكتب برنامج بايثون يستدعي <code>sqlite3</code>، يتصل بقاعدة بيانات بـ <code>connect()</code>، ينشئ <code>cursor()</code>، ينفذ استعلام SQL بـ <code>execute()</code>، يحفظ بـ <code>commit()</code>، ويطبع النتيجة بـ <code>print()</code>.</p><textarea id="pyFinalProjectCode" class="q-code-editor" style="min-height:170px;" placeholder="اكتب الكود الكامل هنا..."></textarea><div id="pyFinalProjectStatus" class="challenge-status"></div></div><div class="lesson-card" style="text-align:center;"><div class="quiz-actions" style="justify-content:center;"><button class="btn btn-green" style="font-size:16px; padding:12px 28px;" onclick="gradePyFinalExam()">تصحيح الاختبار النهائي بالكامل</button><button class="btn btn-reset" onclick="renderPyFinalExam()">إعادة الاختبار من البداية</button></div><div id="pyFinalExamSummary" class="quiz-result" style="text-align:right;"></div><div id="pyFinalCertBox" class="cert-box"><h3> شهادة إتمام مسار Python &amp; SQL</h3><p style="font-size:15px; margin-bottom:8px;">مبروك! تم اجتياز الاختبار النهائي الشامل بنجاح في منصة</p><div style="font-size:20px; font-weight:800; color:#fbbf24; direction:ltr;">Youssef Alpha</div><div style="font-size:13px; color:#cbd5e1; margin-top:6px; direction:ltr;">By Eng. Youssef Walid Shaaban</div></div></div></div><!-- end finalPyWrap --></section></main><footer><strong>Youssef Alpha</strong> &nbsp;|&nbsp; جميع الحقوق محفوظة &nbsp;|&nbsp; <strong>By Eng. Youssef Walid Shaaban</strong></footer><script>// Search index preview for Step 2 (will expand automatically with full lesson items in Steps 3-4)
