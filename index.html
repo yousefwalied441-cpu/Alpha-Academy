@@ -5527,6 +5527,56 @@ DELETE FROM sessions WHERE expired = 1;`,
   let cloudDb = null;
   let cloudUnsub = null;
   let syncChannel = null;
+  let presenceTimer = null;
+  let activePresenceUserKey = null;
+
+  function sendPresence(isOnline) {
+    if (!activePresenceUserKey) return;
+    const nowIso = new Date().toISOString();
+    if (cloudDb) {
+      try {
+        cloudDb.collection("users").doc(activePresenceUserKey).update({
+          isOnline: !!isOnline,
+          lastSeen: nowIso
+        });
+      } catch (e) {}
+      return;
+    }
+    try {
+      const db = getLocalDB();
+      if (db[activePresenceUserKey]) {
+        db[activePresenceUserKey].isOnline = !!isOnline;
+        db[activePresenceUserKey].lastSeen = nowIso;
+        saveLocalDB(db);
+      }
+    } catch (e) {}
+  }
+
+  function startPresence(userKey) {
+    activePresenceUserKey = userKey;
+    if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+    sendPresence(true);
+    presenceTimer = setInterval(function() {
+      if (!document.hidden && activePresenceUserKey) {
+        sendPresence(true);
+      }
+    }, 25000);
+  }
+
+  function stopPresence() {
+    if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+    if (activePresenceUserKey) {
+      sendPresence(false);
+      activePresenceUserKey = null;
+    }
+  }
+
+  window.addEventListener("pagehide", function() { sendPresence(false); });
+  window.addEventListener("beforeunload", function() { sendPresence(false); });
+  document.addEventListener("visibilitychange", function() {
+    if (!activePresenceUserKey) return;
+    sendPresence(!document.hidden);
+  });
 
   try {
     if ("BroadcastChannel" in window) {
@@ -5672,6 +5722,9 @@ DELETE FROM sessions WHERE expired = 1;`,
     if (nameEl) nameEl.textContent = record.username;
     if (adminLink) adminLink.style.display = isAdm ? "inline-flex" : "none";
     if (adminBadge) adminBadge.style.display = isAdm ? "inline-block" : "none";
+    if (record && (record.id || record.username)) {
+      startPresence(record.id || normalizeUser(record.username));
+    }
     ywsRefreshAllLocksUI();
   }
 
@@ -5711,6 +5764,7 @@ DELETE FROM sessions WHERE expired = 1;`,
       }
       const data = snap.data();
       if (data.status === "blocked") {
+        stopPresence();
         showOverlay("blocked");
       } else {
         renderUserBar(data);
@@ -5861,6 +5915,7 @@ DELETE FROM sessions WHERE expired = 1;`,
   };
 
   window.ywsLogout = function(resetForm) {
+    stopPresence();
     if (cloudUnsub) { try { cloudUnsub(); } catch (e) {} cloudUnsub = null; }
     window.ywsIsAdmin = false;
     setSession(null);
